@@ -1,13 +1,13 @@
 {% set name = "lib-detect-testenv" %}
-{% set version = "3.0.3" %}
+{% set version = "3.0.9" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/lib_detect_testenv-{{ version }}.tar.gz
-  sha256: af0fc2169ee44952c1175f8c4ea96539852c2c875ddab0c9e6ab2ce8ff9335fd
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/lib_detect_testenv-{{ version }}.tar.gz
+  sha256: 6c23dad28301736fa9a879a616058d64e1e1b739bb615009da2daf6de3426072
 
 build:
   noarch: python
