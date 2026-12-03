@@ -1,5 +1,5 @@
 {% set name = "lib-detect-testenv" %}
-{% set version = "3.0.1" %}
+{% set version = "3.0.2" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/lib_detect_testenv-{{ version }}.tar.gz
-  sha256: c23d5f1c8aed4ce030d977f6848ca52544b487212063d542e1ce3ec00f52ca6a
+  sha256: 4963d92e1213cb5194c78ce620d9affed88ed1876c700671b559ac9b2f33561f
 
 build:
   noarch: python
@@ -17,16 +17,17 @@ build:
 requirements:
   host:
     - python {{ python_min }}
-    - setuptools
-    - setuptools-scm
+    - hatchling
     - pip
   run:
     - python >={{ python_min }}
+    - rich-click >=1.9.8
 
 test:
   imports:
     - lib_detect_testenv
   commands:
+    - lib_detect_testenv --help
     - pip check
   requires:
     - pip
